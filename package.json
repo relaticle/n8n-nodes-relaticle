@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-relaticle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n nodes for Relaticle, the open-source CRM: create, read, update and delete records, and trigger workflows on new or updated records",
   "license": "MIT",
   "homepage": "https://relaticle.com/developers/rest-api",
