@@ -34,7 +34,7 @@ The **Relaticle** node works on five records: Company, Person, Opportunity, Task
 - Links between records take IDs: the company of a person, the company and point of contact of an opportunity, and the companies, people, opportunities and assignees of a task or note. Separate several IDs with commas.
 - **Custom Attributes (JSON)** sets any custom attribute by its code, for example `{"job_title": "CTO", "emails": ["ada@example.com"]}`. The [REST API reference](https://relaticle.com/developers/rest-api) lists the value format of each attribute type.
 
-Each record comes back as one flat item: `id`, its fields, `created_at`, `updated_at` and `custom_fields`.
+Each record comes back as one flat item: `id`, its fields, `created_at`, `updated_at` and `custom_attributes`.
 
 ## Trigger
 

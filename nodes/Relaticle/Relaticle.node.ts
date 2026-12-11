@@ -127,9 +127,9 @@ function writeBody(
 	}
 
 	if (fields.customFields !== undefined) {
-		const customFields = parseJson.call(this, fields.customFields, i);
-		if (Object.keys(customFields).length > 0) {
-			body.custom_fields = customFields;
+		const customAttributes = parseJson.call(this, fields.customFields, i);
+		if (Object.keys(customAttributes).length > 0) {
+			body.custom_attributes = customAttributes;
 		}
 	}
 
