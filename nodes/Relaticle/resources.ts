@@ -269,7 +269,19 @@ function resourceProperties(key: ResourceKey): INodeProperties[] {
 			placeholder: 'Add Field',
 			default: {},
 			displayOptions: { show: { ...show, operation: ['create', 'upsert'] } },
-			options: writeFields(key),
+			options: (
+				[
+					...writeFields(key),
+					{
+						displayName: 'Idempotency Key',
+						name: 'idempotencyKey',
+						type: 'string',
+						default: '',
+						description:
+							'Optional key sent as the Idempotency-Key header so retried requests replay the original response instead of creating duplicates',
+					},
+				] satisfies INodeProperties[]
+			).sort((a, b) => a.displayName.localeCompare(b.displayName)),
 		},
 		{
 			displayName: 'Update Fields',
