@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Create and Create or Update take an optional Idempotency Key. The node sends it as the `Idempotency-Key` header, so a retried request returns the first response and creates no duplicate. Relaticle 3.19 or later honours it. Older versions ignore the header.
+
 ## 0.2.0
 
 Relaticle renamed custom fields to custom attributes. This release needs Relaticle 3.18 or later. On an older Relaticle, stay on 0.1.1.
