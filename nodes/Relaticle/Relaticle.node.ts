@@ -67,18 +67,42 @@ async function runOperation(
 
 	switch (operation) {
 		case 'create': {
-			const body = writeBody.call(this, resource, this.getNodeParameter('additionalFields', i) as IDataObject, i);
+			const additionalFields = this.getNodeParameter('additionalFields', i) as IDataObject;
+			const body = writeBody.call(this, resource, additionalFields, i);
 			body[config.titleField] = this.getNodeParameter('title', i) as string;
-			return [unwrap(await relaticleApiRequest.call(this, 'POST', config.path, body))];
+			return [
+				unwrap(
+					await relaticleApiRequest.call(
+						this,
+						'POST',
+						config.path,
+						body,
+						undefined,
+						idempotencyHeaders(additionalFields),
+					),
+				),
+			];
 		}
 		case 'upsert': {
-			const body = writeBody.call(this, resource, this.getNodeParameter('additionalFields', i) as IDataObject, i);
+			const additionalFields = this.getNodeParameter('additionalFields', i) as IDataObject;
+			const body = writeBody.call(this, resource, additionalFields, i);
 			body[config.titleField] = this.getNodeParameter('title', i) as string;
 			body.match = {
 				field: this.getNodeParameter('matchField', i) as string,
 				value: this.getNodeParameter('matchValue', i) as string,
 			};
-			return [unwrap(await relaticleApiRequest.call(this, 'POST', `${config.path}/upsert`, body))];
+			return [
+				unwrap(
+					await relaticleApiRequest.call(
+						this,
+						'POST',
+						`${config.path}/upsert`,
+						body,
+						undefined,
+						idempotencyHeaders(additionalFields),
+					),
+				),
+			];
 		}
 		case 'get':
 			return [unwrap(await relaticleApiRequest.call(this, 'GET', recordPath()))];
@@ -170,6 +194,16 @@ function listQuery(resource: ResourceKey, filters: IDataObject): IDataObject {
 	}
 
 	return qs;
+}
+
+function idempotencyHeaders(fields: IDataObject): IDataObject | undefined {
+	const value = fields.idempotencyKey;
+
+	if (typeof value !== 'string' || value.trim() === '') {
+		return undefined;
+	}
+
+	return { 'Idempotency-Key': value.trim() };
 }
 
 function unwrap(response: IDataObject): IDataObject {

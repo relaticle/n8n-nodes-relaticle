@@ -29,6 +29,7 @@ export async function relaticleApiRequest(
 	path: string,
 	body?: IDataObject,
 	qs?: IDataObject,
+	headers?: IDataObject,
 ): Promise<IDataObject> {
 	const credentials = await this.getCredentials('relaticleApi');
 	const baseUrl = String(credentials.baseUrl).replace(/\/+$/, '');
@@ -36,7 +37,7 @@ export async function relaticleApiRequest(
 	const options: IHttpRequestOptions = {
 		method,
 		url: `${baseUrl}/v1${path}`,
-		headers: { Accept: 'application/json' },
+		headers: { Accept: 'application/json', ...headers },
 		qs,
 		json: true,
 	};
